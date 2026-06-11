@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIT Anatomy — Exam Comparison Tables</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2333;
+    --border: #30363d;
+    --accent-red: #ff4d4d;
+    --accent-blue: #58a6ff;
+    --accent-green: #3fb950;
+    --accent-yellow: #d29922;
+    --accent-purple: #bc8cff;
+    --accent-cyan: #39c5cf;
+    --accent-orange: #f0883e;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --header-bg: #1a2332;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 16px;
+  }
+  h1 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent-cyan);
+    text-align: center;
+    padding: 12px 0 4px;
+    letter-spacing: 0.5px;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent-yellow);
+    background: var(--header-bg);
+    border-left: 4px solid var(--accent-yellow);
+    padding: 8px 12px;
+    margin: 24px 0 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  h3 {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-orange);
+    padding: 6px 0 4px;
+    border-bottom: 1px solid var(--border);
+    margin: 14px 0 6px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  thead tr {
+    background: var(--surface2);
+  }
+  thead th {
+    padding: 8px 10px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border: 1px solid var(--border);
+  }
+  tbody tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+  tbody tr:hover { background: rgba(88,166,255,0.06); }
+  td {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  td:first-child { color: var(--text-muted); font-weight: 600; font-size: 11px; }
+  
+  /* Color coding for column types */
+  .col-nerve { color: var(--accent-purple); }
+  .col-artery { color: var(--accent-red); }
+  .col-vein { color: var(--accent-blue); }
+  .col-lymph { color: var(--accent-green); }
+  .col-structure { color: var(--text); }
+  .col-compare { color: var(--accent-cyan); }
+
+  th.nerve { color: var(--accent-purple); }
+  th.artery { color: var(--accent-red); }
+  th.vein { color: var(--accent-blue); }
+  th.lymph { color: var(--accent-green); }
+  th.structure { color: var(--accent-cyan); }
+
+  .tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    margin: 1px;
+  }
+  .tag-symp { background: rgba(240,136,62,0.2); color: var(--accent-orange); }
+  .tag-para { background: rgba(63,185,80,0.2); color: var(--accent-green); }
+  .tag-portal { background: rgba(188,140,255,0.2); color: var(--accent-purple); }
+  .tag-systemic { background: rgba(88,166,255,0.2); color: var(--accent-blue); }
+  .tag-foregut { background: rgba(255,77,77,0.2); color: var(--accent-red); }
+  .tag-midgut { background: rgba(57,197,207,0.2); color: var(--accent-cyan); }
+  .tag-hindgut { background: rgba(210,153,34,0.2); color: var(--accent-yellow); }
+  .tag-key { background: rgba(255,77,77,0.3); color: #ff8080; border: 1px solid rgba(255,77,77,0.4); }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .card-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card ul { padding-left: 14px; }
+  .card li { font-size: 11.5px; margin: 2px 0; }
+  .card .nerve { color: var(--accent-purple); }
+  .card .artery { color: var(--accent-red); }
+  .card .vein { color: var(--accent-blue); }
+  .card .lymph { color: var(--accent-green); }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+  }
+  .note {
+    background: rgba(210,153,34,0.1);
+    border-left: 3px solid var(--accent-yellow);
+    padding: 6px 10px;
+    margin: 6px 0;
+    font-size: 11.5px;
+    color: #c9b870;
+  }
+  .alert {
+    background: rgba(255,77,77,0.1);
+    border-left: 3px solid var(--accent-red);
+    padding: 6px 10px;
+    margin: 6px 0;
+    font-size: 11.5px;
+    color: #ff8080;
+  }
+
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    columns: 2;
+    column-gap: 20px;
+  }
+  .toc a {
+    display: block;
+    color: var(--accent-cyan);
+    text-decoration: none;
+    font-size: 11.5px;
+    padding: 2px 0;
+  }
+  .toc a:hover { color: var(--text); }
+  .section-num {
+    display: inline-block;
+    width: 18px;
+    color: var(--text-muted);
+    font-size: 10px;
+  }
+
+  @media print {
+    body { background: white; color: black; font-size: 10px; }
+    h2 { background: #eee; color: #333; border-left-color: #333; }
+    table { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<h1>⚕ GIT ANATOMY — MASTER COMPARISON REFERENCE</h1>
+<p class="subtitle">Nerves · Arteries · Veins · Lymphatics · All Regions | Finals Exam Prep</p>
+
+<div class="toc">
+  <a href="#oral"><span class="section-num">01</span> Oral Cavity & Palate</a>
+  <a href="#tongue"><span class="section-num">02</span> Tongue</a>
+  <a href="#salivary"><span class="section-num">03</span> Salivary Glands</a>
+  <a href="#oesophagus"><span class="section-num">04</span> Oesophagus</a>
+  <a href="#stomach"><span class="section-num">05</span> Stomach</a>
+  <a href="#duodenum"><span class="section-num">06</span> Duodenum</a>
+  <a href="#jejileum"><span class="section-num">07</span> Jejunum vs Ileum</a>
+  <a href="#largeint"><span class="section-num">08</span> Large Intestine / Colon</a>
+  <a href="#rectum"><span class="section-num">09</span> Rectum & Anal Canal</a>
+  <a href="#liver"><span class="section-num">10</span> Liver</a>
+  <a href="#biliary"><span class="section-num">11</span> Biliary Apparatus</a>
+  <a href="#arteries"><span class="section-num">12</span> Gut Arteries (Coeliac/SMA/IMA)</a>
+  <a href="#portal"><span class="section-num">13</span> Portal Venous System</a>
+  <a href="#autonervous"><span class="section-num">14</span> Autonomic Nerve Master Table</a>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="oral">01 — ORAL CAVITY & PALATE</h2>
+
+<h3>Mouth Regions: Artery vs Nerve Comparison</h3>
+<table>
+  <thead>
+    <tr>
+      <th>REGION</th>
+      <th class="artery">ARTERY</th>
+      <th class="nerve">NERVE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ROOF</td>
+      <td class="col-artery">Greater palatine a. + Alveolar aa.</td>
+      <td class="col-nerve">Greater palatine n. + Naso-palatine n. + Alveolar nn.</td>
+    </tr>
+    <tr>
+      <td>FLOOR</td>
+      <td class="col-artery">Dorsalis linguae a. + Lingual a.</td>
+      <td class="col-nerve">Lingual n. (of mandibular n.)</td>
+    </tr>
+    <tr>
+      <td>CHEEKS</td>
+      <td class="col-artery">Sup. labial a. + Inf. labial a.</td>
+      <td class="col-nerve">Buccal n. (of mandibular n.)</td>
+    </tr>
+    <tr>
+      <td>LIPS</td>
+      <td class="col-artery">Sup. labial a. + Inf. labial a.</td>
+      <td class="col-nerve">Mandibular n. branches</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Hard Palate vs Soft Palate — Full Comparison</h3>
+<table>
+  <thead>
+    <tr>
+      <th>FEATURE</th>
+      <th class="structure">HARD PALATE</th>
+      <th class="structure">SOFT PALATE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>FORMATION</td>
+      <td class="col-structure">Palatine processes of maxillae + horizontal plates of palatine bones</td>
+      <td class="col-structure">Mobile fold (5 muscles) attached to post. border of hard palate</td>
+    </tr>
+    <tr>
+      <td>ARTERY</td>
+      <td class="col-artery">Greater palatine a. (from 3rd part maxillary a.)</td>
+      <td class="col-artery">Lesser palatine a. + Greater palatine a.</td>
+    </tr>
+    <tr>
+      <td>VEIN</td>
+      <td class="col-vein">→ Pterygoid venous plexus (main) + pharyngeal venous plexus</td>
+      <td class="col-vein">→ Pterygoid venous plexus</td>
+    </tr>
+    <tr>
+      <td>SENSORY NERVE</td>
+      <td class="col-nerve">Greater palatine n. (whole palate except premaxilla area) + Nasopalatine n. (behind incisors) — both from pterygopalatine ganglion</td>
+      <td class="col-nerve">Greater palatine n. + Lesser palatine n. + Nasopalatine n. + Glossopharyngeal n.</td>
+    </tr>
+    <tr>
+      <td>MOTOR NERVE</td>
+      <td class="col-nerve">—</td>
+      <td class="col-nerve">Pharyngeal plexus (ALL muscles) <span class="tag tag-key">EXCEPT</span> Tensor palati → mandibular n. (nerve to medial pterygoid)</td>
+    </tr>
+    <tr>
+      <td>SECRETOMOTOR</td>
+      <td class="col-nerve">—</td>
+      <td class="col-nerve">Sup. salivatory nucleus → facial n. → greater superficial petrosal n. → nerve of pterygoid canal → pterygopalatine ganglion → <b>post-gang via lesser palatine n.</b> → palatine glands</td>
+    </tr>
+    <tr>
+      <td>LYMPH</td>
+      <td class="col-lymph">→ Upper deep cervical L.Ns + retropharyngeal L.Ns</td>
+      <td class="col-lymph">→ Upper deep cervical L.Ns</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Soft Palate Muscles — Comparison</h3>
+<table>
+  <thead>
+    <tr>
+      <th>MUSCLE</th>
+      <th>ORIGIN</th>
+      <th>INSERTION</th>
+      <th>ACTION</th>
+      <th class="nerve">NERVE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Tensor palati</td>
+      <td>Scaphoid fossa + lat. wall auditory tube</td>
+      <td>Pterygoid hamulus → palatine aponeurosis → post. border hard palate</td>
+      <td>Tightens soft palate; keeps auditory tube patent</td>
+      <td class="col-nerve">Mandibular n. (nerve to medial pterygoid) <span class="tag tag-key">EXCEPTION</span></td>
+    </tr>
+    <tr>
+      <td>Levator palati</td>
+      <td>Apex petrous bone + lower auditory tube</td>
+      <td>Upper surface palatine aponeurosis</td>
+      <td>↑ soft palate; closure pharyngeal isthmus; keeps auditory tube patent</td>
+      <td class="col-nerve">Pharyngeal plexus</td>
+    </tr>
+    <tr>
+      <td>Palatoglossus</td>
+      <td>Lower surface palatine aponeurosis</td>
+      <td>Sides of post. tongue</td>
+      <td>↑ post. tongue; ↓ soft palate</td>
+      <td class="col-nerve">Pharyngeal plexus</td>
+    </tr>
+    <tr>
+      <td>Palatopharyngeus</td>
+      <td>Lower surface palatine aponeurosis</td>
+      <td>Post. border thyroid cartilage</td>
+      <td>↑ larynx; shortens pharynx (2nd phase deglutition)</td>
+      <td class="col-nerve">Pharyngeal plexus</td>
+    </tr>
+    <tr>
+      <td>Musculus uvulae</td>
+      <td>Post. nasal spine</td>
+      <td>Tip of uvula</td>
+      <td>Shortens uvula</td>
+      <td class="col-nerve">Pharyngeal plexus</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="tongue">02 — TONGUE</h2>
+
+<h3>Anterior 2/3 vs Posterior 1/3 — Nerves, Arteries, Lymph</h3>
+<table>
+  <thead>
+    <tr>
+      <th>MODALITY</th>
+      <th class="structure">ANTERIOR 2/3</th>
+      <th class="structure">POSTERIOR 1/3</th>
+      <th class="structure">MOST POST. PART + EPIGLOTTIS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>GENERAL SENSATION</td>
+      <td class="col-nerve">Lingual n. (mandibular div. V3)</td>
+      <td class="col-nerve">Glossopharyngeal n. (CN IX) — G+T</td>
+      <td class="col-nerve">Vagus n. via internal laryngeal n. (branch of sup. laryngeal n.)</td>
+    </tr>
+    <tr>
+      <td>TASTE (Special)</td>
+      <td class="col-nerve">Chorda tympani (facial n. CN VII)</td>
+      <td class="col-nerve">Glossopharyngeal n. (CN IX) — G+T</td>
+      <td class="col-nerve">Vagus n. via internal laryngeal n.</td>
+    </tr>
+    <tr>
+      <td>MOTOR (all)</td>
+      <td colspan="3" class="col-nerve" style="text-align:center">Hypoglossal n. (CN XII) for ALL tongue muscles <span class="tag tag-key">EXCEPT</span> Palatoglossus → pharyngeal plexus (cranial accessory via vagus)</td>
+    </tr>
+    <tr>
+      <td>ARTERY (chief)</td>
+      <td class="col-artery">Deep lingual aa. (br. of lingual a.) to ant. part; Tonsillar br. of facial a.</td>
+      <td class="col-artery">Dorsal lingual aa. (br. of lingual a.); Ascending pharyngeal a.</td>
+      <td class="col-artery">Ascending pharyngeal a.</td>
+    </tr>
+    <tr>
+      <td>VEIN</td>
+      <td colspan="2" class="col-vein">Deep lingual v. (principal) + Venae comitantes of lingual a. + venae comitantes of hypoglossal n. → unite at post. border of hyoglossus → lingual v. → common facial v. OR internal jugular v.</td>
+      <td class="col-vein">Same</td>
+    </tr>
+    <tr>
+      <td>LYMPH</td>
+      <td class="col-lymph">Tip → submental L.Ns; Rest → submandibular + deep cervical L.Ns (BILATERAL)</td>
+      <td class="col-lymph">→ Deep cervical L.Ns (BILATERAL)</td>
+      <td class="col-lymph">→ Deep cervical L.Ns</td>
+    </tr>
+    <tr>
+      <td>EMBRYOLOGY</td>
+      <td class="col-structure">From 1st pharyngeal arch endoderm (tuberculum impar + 2 lingual swellings)</td>
+      <td class="col-structure">From 2nd, 3rd, 4th arch endoderm (mainly 3rd)</td>
+      <td class="col-structure">—</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Extrinsic Tongue Muscles — Comparison</h3>
+<table>
+  <thead>
+    <tr>
+      <th>MUSCLE</th>
+      <th>SHAPE</th>
+      <th>ORIGIN</th>
+      <th>INSERTION</th>
+      <th>ACTION</th>
+      <th class="nerve">NERVE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Genioglossus</td>
+      <td>Fan-shaped</td>
+      <td>Sup. genial tubercle</td>
+      <td>Inf. surface of tongue (whole length) + hyoid (lowest fibers)</td>
+      <td>Sup. fibers → ↓ tongue; Both muscles → protrude tongue</td>
+      <td class="col-nerve">CN XII</td>
+    </tr>
+    <tr>
+      <td>Hyoglossus</td>
+      <td>Flat quadrilateral</td>
+      <td>Upper border of greater horn + body of hyoid</td>
+      <td>Post. ½ of sides of tongue</td>
+      <td>↓ tongue</td>
+      <td class="col-nerve">CN XII</td>
+    </tr>
+    <tr>
+      <td>Styloglossus</td>
+      <td>Elongated slip</td>
+      <td>Styloid process (tip + front) + stylomandibular lig.</td>
+      <td>Sides of tongue (decussates with hyoglossus)</td>
+      <td>Retracts tongue backwards</td>
+      <td class="col-nerve">CN XII</td>
+    </tr>
+    <tr>
+      <td>Palatoglossus</td>
+      <td>—</td>
+      <td>Lower surface palatine aponeurosis</td>
+      <td>Sides of post. tongue</td>
+      <td>↑ post. tongue; ↓ soft palate</td>
+      <td class="col-nerve">Pharyngeal plexus <span class="tag tag-key">EXCEPTION</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="salivary">03 — SALIVARY GLANDS</h2>
+
+<h3>Parotid vs Submandibular vs Sublingual — Master Comparison</h3>
+<table>
+  <thead>
+    <tr>
+      <th>FEATURE</th>
+      <th class="structure">PAROTID</th>
+      <th class="structure">SUBMANDIBULAR</th>
+      <th class="structure">SUBLINGUAL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SIZE</td>
+      <td>Largest</td>
+      <td>Middle</td>
+      <td>Smallest</td>
+    </tr>
+    <tr>
+      <td>SECRETION</td>
+      <td>Purely serous (watery)</td>
+      <td>Mixed serous + mucous</td>
+      <td>Predominantly mucous</td>
+    </tr>
+    <tr>
+      <td>LOCATION</td>
+      <td>Between mandible and mastoid process</td>
+      <td>Deep to body of mandible</td>
+      <td>Below mucous membrane of floor of mouth; close to midline</td>
+    </tr>
+    <tr>
+      <td>DUCT</td>
+      <td>Parotid duct (Stensen's) — 5 cm; → opens vestibule opposite upper 2nd molar</td>
+      <td>Submandibular duct (Wharton's) — opens at sublingual papilla beside frenulum; crossed laterally by lingual n.</td>
+      <td>8–20 sublingual ducts → open on summit of sublingual fold (some → submandibular duct)</td>
+    </tr>
+    <tr>
+      <td>PARTS</td>
+      <td>Superficial lobe + deep lobe + isthmus. Facial n. divides into superficial + deep parts</td>
+      <td>Superficial part (larger, sup. to mylohyoid) + Deep part (smaller, deep to mylohyoid). Continuous around post. border of mylohyoid</td>
+      <td>Single body</td>
+    </tr>
+    <tr>
+      <td>ARTERY</td>
+      <td class="col-artery">ECA + branches (within gland)</td>
+      <td class="col-artery">Sublingual a. + Submental a. (from facial a.)</td>
+      <td class="col-artery">Sublingual a. + Submental a. (from facial a.)</td>
+    </tr>
+    <tr>
+      <td>VEIN</td>
+      <td class="col-vein">Retromandibular v.</td>
+      <td class="col-vein">Common facial v. + Lingual v.</td>
+      <td class="col-vein">Common facial v. + Lingual v.</td>
+    </tr>
+    <tr>
+      <td>LYMPH</td>
+      <td class="col-lymph">→ Parotid L.Ns + deep cervical L.Ns</td>
+      <td class="col-lymph">→ Submandibular L.Ns</td>
+      <td class="col-lymph">→ Submental L.Ns + Submandibular L.Ns</td>
+    </tr>
+    <tr>
+      <td>PARA-SYMPATHETIC (secretomotor)</td>
+      <td class="col-nerve">Inf. salivatory nucleus → CN IX (tympanic n. → tympanic plexus → lesser petrosal n.) → OTIC GANGLION → post-gang via auriculotemporal n.</td>
+      <td class="col-nerve">Sup. salivatory nucleus → CN VII (chorda tympani → lingual n.) → SUBMANDIBULAR GANGLION → post-gang directly or along duct</td>
+      <td class="col-nerve">Same as submandibular (submandibular ganglion)</td>
+    </tr>
+    <tr>
+      <td>SYMPATHETIC</td>
+      <td class="col-nerve">Plexus around ECA</td>
+      <td class="col-nerve">Sup. cervical sympathetic ganglion around facial a.</td>
+      <td class="col-nerve">Sup. cervical sympathetic ganglion around facial a.</td>
+    </tr>
+    <tr>
+      <td>SENSORY</td>
+      <td class="col-nerve">Auriculotemporal n.</td>
+      <td class="col-nerve">Lingual n.</td>
+      <td class="col-nerve">Lingual n.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">💡 Key Inside Parotid (Superficial → Deep): Facial n. (CN VII, most superficial) → Retromandibular v. (intermediate) → ECA (deepest). Facial n. branches: Temporal, Zygomatic, Buccal, Mandibular, Cervical (TZBMC).</div>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="oesophagus">04 — OESOPHAGUS</h2>
+
+<h3>Three Parts: Artery vs Vein Comparison</h3>
+<table>
+  <thead>
+    <tr>
+      <th>PART</th>
+      <th>LENGTH</th>
+      <th>VERTEBRAL LEVEL</th>
+      <th class="artery">ARTERY</th>
+      <th class="vein">VEIN</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>CERVICAL</td>
+      <td>4 cm</td>
+      <td>C6 → thoracic inlet</td>
+      <td class="col-artery">Inf. thyroid aa.</td>
+      <td class="col-vein">Inf. thyroid vv. → innominate (brachiocephalic) vv.</td>
+    </tr>
+    <tr>
+      <td>THORACIC</td>
+      <td>20 cm (longest)</td>
+      <td>Thoracic inlet → T10</td>
+      <td class="col-artery">Oesophageal branches of descending thoracic aorta + bronchial aa.</td>
+      <td class="col-vein">Azygos v. + Hemiazygos v.</td>
+    </tr>
+    <tr>
+      <td>ABDOMINAL</td>
+      <td>1–2 cm (shortest)</td>
+      <td>T10 hiatus → T11 (cardiac orifice)</td>
+      <td class="col-artery">Left gastric a. (br. coeliac trunk) + Inf. phrenic a.</td>
+      <td class="col-vein"><span class="tag tag-portal">Portal</span> Left gastric v. → portal v. (portosystemic anastomosis here)</td>
+    </tr>
+  </tbody>
+</table>
+<div class="alert">⚠️ PORTOSYSTEMIC ANASTOMOSIS at abdominal oesophagus: LT. gastric v. (portal) ↔ azygos v. (systemic) → clinical: oesophageal varices in portal HTN</div>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="stomach">05 — STOMACH</h2>
+
+<h3>Arterial Supply — All 5 Arteries</h3>
+<table>
+  <thead>
+    <tr>
+      <th>ARTERY</th>
+      <th>ORIGIN</th>
+      <th>COURSE / LOCATION</th>
+      <th>ANASTOMOSIS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="col-artery">LT. gastric a. (LARGEST)</td>
+      <td>Directly from coeliac trunk</td>
+      <td>→ lower end oesophagus → curves along lesser curvature</td>
+      <td>↔ RT. gastric a.</td>
+    </tr>
+    <tr>
+      <td class="col-artery">RT. gastric a.</td>
+      <td>Hepatic a.</td>
+      <td>→ lower part of lesser curvature</td>
+      <td>↔ LT. gastric a.</td>
+    </tr>
+    <tr>
+      <td class="col-artery">LT. gastro-epiploic a.</td>
+      <td>Splenic a.</td>
+      <td>→ upper part of greater curvature</td>
+      <td>↔ RT. gastro-epiploic a.</td>
+    </tr>
+    <tr>
+      <td class="col-artery">RT. gastro-epiploic a.</td>
+      <td>Gastroduodenal a. (br. of hepatic a.)</td>
+      <td>→ RT. part of greater curvature</td>
+      <td>↔ LT. gastro-epiploic a.</td>
+    </tr>
+    <tr>
+      <td class="col-artery">Short gastric aa.</td>
+      <td>Splenic a.</td>
+      <td>→ fundus of stomach</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Venous Drainage — 3 Groups → Portal System</h3>
+<table>
+  <thead>
+    <tr>
+      <th>VEIN</th>
+      <th>DRAINS INTO</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="col-vein">RT. & LT. gastric vv.</td>
+      <td><span class="tag tag-portal">Portal</span> → Portal vein directly</td>
+    </tr>
+    <tr>
+      <td class="col-vein">LT. gastro-epiploic v. + short gastric vv.</td>
+      <td><span class="tag tag-portal">Portal</span> → Splenic v.</td>
+    </tr>
+    <tr>
+      <td class="col-vein">RT. gastro-epiploic v.</td>
+      <td><span class="tag tag-portal">Portal</span> → Superior mesenteric v.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Nerve Supply: Sympathetic vs Parasympathetic</h3>
+<table>
+  <thead>
+    <tr>
+      <th>FEATURE</th>
+      <th class="nerve">SYMPATHETIC</th>
+      <th class="nerve">PARASYMPATHETIC (Vagal)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ORIGIN</td>
+      <td class="col-nerve">T6–T10 spinal segments → greater splanchnic nn. → coeliac + hepatic plexuses → along arteries</td>
+      <td class="col-nerve">Both vagi → anterior vagal trunk (mainly LT vagus) + posterior vagal trunk (mainly RT vagus)</td>
+    </tr>
+    <tr>
+      <td>FUNCTION</td>
+      <td class="col-nerve">Vasomotor; ↑ pyloric sphincter tone; inhibits gastric musculature; PAIN sensation (chief)</td>
+      <td class="col-nerve">Secretomotor + motor to stomach wall; inhibits pyloric sphincter</td>
+    </tr>
+    <tr>
+      <td>ANTERIOR VAGAL TRUNK branches</td>
+      <td class="col-nerve">—</td>
+      <td class="col-nerve">① Hepatic br. → liver + GB + pyloric antrum; ② Coeliac br. → follows LT gastric a. to coeliac plexus; ③ Gastric br. (Nerve of Latarjet) — LARGEST</td>
+    </tr>
+    <tr>
+      <td>POSTERIOR VAGAL TRUNK branches</td>
+      <td class="col-nerve">—</td>
+      <td class="col-nerve">① Coeliac br. → coeliac ganglion; ② Nerve of Grassi → gastric fundus; ③ Gastric br. (Nerve of Latarjet) → post. surface of stomach</td>
+    </tr>
+  </tbody>
+</table>
+<div class="note">💡 Nerves of Latarjet supply the ACID & PEPSIN secreting areas of the stomach</div>
+
+<h3>Lymphatic Drainage — 4 Areas</h3>
+<table>
+  <thead>
+    <tr>
+      <th>AREA</th>
+      <th>LOCATION</th>
+      <th class="lymph">DRAINS INTO</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Area 1 (largest)</td>
+      <td>Lesser curvature, upper 2/3</td>
+      <td class="col-lymph">LT. gastric L.Ns (along LT. gastric a.)</td>
+    </tr>
+    <tr>
+      <td>Area 2</td>
+      <td>Pyloric antrum + canal, greater curvature</td>
+      <td class="col-lymph">RT. gastroepiploic L.Ns + pyloric nodes</td>
+    </tr>
+    <tr>
+      <td>Area 3 (pancreatico-splenic)</td>
+      <td>LT. 1/3 upper</td>
+      <td class="col-lymph">Pancreatico-splenic nodes (along splenic a.)</td>
+    </tr>
+    <tr>
+      <td>Area 4</td>
+      <td>Pyloric antrum + canal, lesser curvature</td>
+      <td class="col-lymph">RT. gastric nodes + hepatic nodes</td>
+    </tr>
+    <tr>
+      <td colspan="2">ALL efferents →</td>
+      <td class="col-lymph">Coeliac nodes → cisterna chyli via intestinal lymph trunk</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="duodenum">06 — DUODENUM</h2>
+
+<h3>Four Parts: Key Relations Comparison</h3>
+<table>
+  <thead>
+    <tr>
+      <th>PART</th>
+      <th>LENGTH</th>
+      <th>LEVEL</th>
+      <th>ANTERIOR</th>
+      <th>POSTERIOR</th>
+      <th>MEDIAL / OTHER</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1st (Superior)</td>
+      <td>2 in</td>
+      <td>L1</td>
+      <td>Quadrate lobe of liver + gallbladder</td>
+      <td>Portal v. + Gastroduodenal a. + CBD</td>
+      <td>Sup: epiploic foramen (separated by portal v. + bile duct); Inf: head + neck of pancreas</td>
+    </tr>
+    <tr>
+      <td>2nd (Descending)</td>
+      <td>3 in</td>
+      <td>L1–L3</td>
+      <td>Gallbladder + RT. lobe liver + transverse colon + coils SI</td>
+      <td>RT. kidney + RT. renal vessels + RT. edge IVC + RT. psoas major</td>
+      <td>Med: head of pancreas; Lat (inf→sup): ascending colon + RT. colic flexure + RT. lobe liver. Receives bile duct + accessory pancreatic duct</td>
+    </tr>
+    <tr>
+      <td>3rd (Horizontal)</td>
+      <td>4 in</td>
+      <td>L3</td>
+      <td>Root of mesentery + SMA & SMV + coils jejunum</td>
+      <td>RT. psoas major + RT. ureter + IVC + aorta + RT. gonadal vessels</td>
+      <td>Runs horizontally, crosses IVC → smooth upward curve to 4th part</td>
+    </tr>
+    <tr>
+      <td>4th (Ascending)</td>
+      <td>1 in</td>
+      <td>L3 → L2</td>
+      <td>Transverse colon + transverse mesocolon</td>
+      <td>LT. psoas major + LT. sympathetic chain + LT. gonadal vessels + IMV</td>
+      <td>Sup: body of pancreas; LT: LT. kidney + LT. ureter; RT: upper root of mesentery. Ends at duodenojejunal flexure</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Duodenum: Artery, Vein, Nerve, Lymph</h3>
+<table>
+  <thead>
+    <tr>
+      <th>MODALITY</th>
+      <th>UPPER HALF (Foregut → Coeliac trunk)</th>
+      <th>LOWER HALF (Midgut → SMA)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ARTERY</td>
+      <td class="col-artery">① Sup. pancreaticoduodenal a. (from gastroduodenal → hepatic a. → coeliac); ② Supraduodenal a. of Wilkie (gastroduodenal); ③ Retroduodenal branches (gastroduodenal); ④ Branches from RT. gastroepiploic a.</td>
+      <td class="col-artery">① Inf. pancreaticoduodenal a. (from SMA); ② Artery from 1st jejunal branch of SMA → 4th part</td>
+    </tr>
+    <tr>
+      <td>VEIN</td>
+      <td colspan="2" class="col-vein">Veins correspond to arteries (superficial to them) → drain into splenic v. + SMV + portal v.</td>
+    </tr>
+    <tr>
+      <td>NERVE</td>
+      <td class="col-nerve"><span class="tag tag-symp">Symp</span> T6–T9; <span class="tag tag-para">Para</span> Both vagi → via coeliac plexus → along arteries</td>
+      <td class="col-nerve"><span class="tag tag-symp">Symp</span> T6–T9; <span class="tag tag-para">Para</span> Both vagi → via SMA plexus → along arteries</td>
+    </tr>
+    <tr>
+      <td>LYMPH</td>
+      <td colspan="2" class="col-lymph">→ Pancreaticoduodenal nodes (along inner curve of duodenum, junction with pancreas)</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="jejileum">07 — JEJUNUM vs ILEUM</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>FEATURE</th>
+      <th class="structure">JEJUNUM</th>
+      <th class="structure">ILEUM</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PART</td>
+      <td>Proximal 2/5 of SI</td>
+      <td>Distal 3/5 of SI</td>
+    </tr>
+    <tr>
+      <td>LENGTH</td>
+      <td>8 feet</td>
+      <td>12 feet</td>
+    </tr>
+    <tr>
+      <td>SITE</td>
+      <td>Umbilical region</td>
+      <td>Hypogastric region</td>
+    </tr>
+    <tr>
+      <td>LUMEN</td>
+      <td>Wider</td>
+      <td>Narrower</td>
+    </tr>
+    <tr>
+      <td>WALL</td>
+      <td>Thick mucosa (active absorption) + thick musculosa</td>
+      <td>Thin mucosa + thin musculosa</td>
+    </tr>
+    <tr>
+      <td>CIRCULAR FOLDS</td>
+      <td>Numerous (plicae circulares)</td>
+      <td>Less / absent distally</td>
+    </tr>
+    <tr>
+      <td>PEYER'S PATCHES</td>
+      <td>ABSENT</td>
+      <td>MANY (along antimesenteric border)</td>
+    </tr>
+    <tr>
+      <td>ARTERIAL ARCADES</td>
+      <td class="col-artery">1–2 arches (SIMPLE arcades)</td>
+      <td class="col-artery">3–5 arches (COMPLEX arcades)</td>
+    </tr>
+    <tr>
+      <td>MESENTERY FAT</td>
+      <td>Less fat → "windows" between arteries (translucent)</td>
+      <td>Dense fat → masks arteries (no windows)</td>
+    </tr>
+    <tr>
+      <td>WALL FEEL AT OP</td>
+      <td>Double layer feel</td>
+      <td>Single layer feel</td>
+    </tr>
+    <tr>
+      <td>ARTERY</td>
+      <td class="col-artery">Jejunal branches (12–15) of SMA</td>
+      <td class="col-artery">Ileal branches of SMA; Terminal ileum → ileal br. of ileocolic a. (from SMA)</td>
+    </tr>
+    <tr>
+      <td>VEIN</td>
+      <td colspan="2" class="col-vein">Corresponding branches → SMV → portal v.</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="largeint">08 — LARGE INTESTINE / COLON</h2>
+
+<h3>Blood Supply by Developmental Origin</h3>
+<table>
+  <thead>
+    <tr>
+      <th>REGION</th>
+      <th>EMBRYO</th>
+      <th class="artery">ARTERY (branch of)</th>
+      <th class="vein">VEIN → drains into</th>
+      <th class="nerve">NERVE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Caecum + Appendix</td>
+      <td><span class="tag tag-midgut">Midgut</span></td>
+      <td class="col-artery">Ileocolic a. (SMA) → appendicular a.</td>
+      <td class="col-vein">Ileocolic v. → SMV → portal</td>
+      <td class="col-nerve">Vagus (para) + T6–T9 (symp)</td>
+    </tr>
+    <tr>
+      <td>Ascending colon</td>
+      <td><span class="tag tag-midgut">Midgut</span></td>
+      <td class="col-artery">RT. colic a. (SMA)</td>
+      <td class="col-vein">RT. colic v. → SMV</td>
+      <td class="col-nerve">Vagus</td>
+    </tr>
+    <tr>
+      <td>RT. 2/3 transverse colon</td>
+      <td><span class="tag tag-midgut">Midgut</span></td>
+      <td class="col-artery">Middle colic a. (SMA)</td>
+      <td class="col-vein">Middle colic v. → SMV</td>
+      <td class="col-nerve">Vagus</td>
+    </tr>
+    <tr>
+      <td>LT. 1/3 transverse colon</td>
+      <td><span class="tag tag-hindgut">Hindgut</span></td>
+      <td class="col-artery">LT. colic a. (IMA)</td>
+      <td class="col-vein">LT. colic v. → IMV → splenic v.</td>
+      <td class="col-nerve">Pelvic splanchnic nn. (S2,3,4)</td>
+    </tr>
+    <tr>
+      <td>Descending colon</td>
+      <td><span class="tag tag-hindgut">Hindgut</span></td>
+      <td class="col-artery">Upper + lower LT. colic aa. (IMA)</td>
+      <td class="col-vein">LT. colic v. → IMV</td>
+      <td class="col-nerve">Pelvic splanchnic nn.</td>
+    </tr>
+    <tr>
+      <td>Sigmoid colon</td>
+      <td><span class="tag tag-hindgut">Hindgut</span></td>
+      <td class="col-artery">Lower LT. colic (sigmoid) aa. (IMA)</td>
+      <td class="col-vein">Sigmoid vv. → IMV</td>
+      <td class="col-nerve">Pelvic splanchnic nn.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>RT. Colic Flexure vs LT. Colic Flexure</h3>
+<table>
+  <thead>
+    <tr>
+      <th>FEATURE</th>
+      <th class="structure">RT. COLIC FLEXURE (Hepatic)</th>
+      <th class="structure">LT. COLIC FLEXURE (Splenic)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>LOCATION</td>
+      <td>Lumbar region (inf. surface RT. lobe liver)</td>
+      <td>LT. hypochondrium (below spleen)</td>
+    </tr>
+    <tr>
+      <td>VERTEBRAL LEVEL</td>
+      <td>1 inch BELOW transpyloric plane → L2</td>
+      <td>1 inch ABOVE transpyloric plane → T12</td>
+    </tr>
+    <tr>
+      <td>ANGULATION</td>
+      <td>Wider angle</td>
+      <td>Acute angle</td>
+    </tr>
+    <tr>
+      <td>ATTACHMENT</td>
+      <td>None</td>
+      <td>→ Diaphragm (10th–11th ribs) via phrenicocolic lig.</td>
+    </tr>
+    <tr>
+      <td>ARTERY</td>
+      <td class="col-artery">RT. colic a.</td>
+      <td class="col-artery">LT. colic a.</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">💡 MARGINAL ARTERY: arterial arcade along concavity of colon. Formed by anastomoses of ileocolic + RT. colic + middle colic + upper + lower LT. colic aa. Gives off vasa recta (end arteries) to colon.</div>
+<div class="note">💡 WATERSHED POINT: junction RT. 2/3 and LT. 1/3 transverse colon = boundary between SMA (midgut) and IMA (hindgut) territories. Clinically vulnerable area.</div>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="rectum">09 — RECTUM & ANAL CANAL</h2>
+
+<h3>Rectal Arteries, Veins, Nerves — Triple Comparison</h3>
+<table>
+  <thead>
+    <tr>
+      <th>VESSEL/NERVE</th>
+      <th class="artery">ARTERY (origin)</th>
+      <th class="vein">VEIN (drains to)</th>
+      <th class="nerve">NERVE</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SUPERIOR rectal</td>
+      <td class="col-artery">Continuation of IMA; begins infront of LT. common iliac a.</td>
+      <td class="col-vein"><span class="tag tag-portal">Portal</span> → Sup. rectal v. → IMV → splenic v. → portal v.</td>
+      <td class="col-nerve"><span class="tag tag-para">Para</span> S2,3,4 (pelvic splanchnic n.); <span class="tag tag-symp">Symp</span> L1,2 via inf. mesenteric plexus</td>
+    </tr>
+    <tr>
+      <td>MIDDLE rectal</td>
+      <td class="col-artery">Ant. division of INT. ILIAC a. (RT. & LT.)</td>
+      <td class="col-vein"><span class="tag tag-systemic">Systemic</span> → Middle rectal v. → Internal iliac v.</td>
+      <td class="col-nerve">Same autonomics</td>
+    </tr>
+    <tr>
+      <td>INFERIOR rectal</td>
+      <td class="col-artery">Internal pudendal a. (in pudendal canal) (RT. & LT.)</td>
+      <td class="col-vein"><span class="tag tag-systemic">Systemic</span> → Inf. rectal v. → internal pudendal v.</td>
+      <td class="col-nerve">Inf. rectal n. (from pudendal n.) + S4</td>
+    </tr>
+    <tr>
+      <td>MEDIAN SACRAL</td>
+      <td class="col-artery">Single a. from back of lower end of abd. aorta</td>
+      <td class="col-vein">—</td>
+      <td class="col-nerve">—</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Upper Anal Canal vs Lower Anal Canal (Above vs Below Pectinate Line)</h3>
+<table>
+  <thead>
+    <tr>
+      <th>FEATURE</th>
+      <th class="structure">UPPER PART (Above pectinate line)</th>
+      <th class="structure">LOWER PART (Below pectinate line)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>EMBRYOLOGY</td>
+      <td>ENDODERMAL (hindgut)</td>
+      <td>ECTODERMAL (proctodeum)</td>
+    </tr>
+    <tr>
+      <td>EPITHELIUM</td>
+      <td>Columnar epithelium</td>
+      <td>Stratified squamous (non-keratinized in pecten, then true skin below)</td>
+    </tr>
+    <tr>
+      <td>ARTERY</td>
+      <td class="col-artery">Sup. + Middle rectal aa.</td>
+      <td class="col-artery">Inf. rectal a.</td>
+    </tr>
+    <tr>
+      <td>VEIN</td>
+      <td class="col-vein"><span class="tag tag-portal">Portal</span> Sup. rectal v. (portal) + Middle rectal v. (systemic)</td>
+      <td class="col-vein"><span class="tag tag-systemic">Systemic</span> Inf. rectal v. → systemic</td>
+    </tr>
+    <tr>
+      <td>LYMPH</td>
+      <td class="col-lymph">→ Internal iliac L.Ns</td>
+      <td class="col-lymph">→ Inguinal L.Ns</td>
+    </tr>
+    <tr>
+      <td>NERVE</td>
+      <td class="col-nerve">AUTONOMIC — PAINLESS</td>
+      <td class="col-nerve">SOMATIC (pudendal n.) — PAINFUL</td>
+    </tr>
+    <tr>
+      <td>HAEMORRHOIDS</td>
+      <td>Internal piles (at 3, 7, 11 o'clock — lithotomy position)</td>
+      <td>External piles (rupture of dilated external rectal venous plexus → peri-anal space)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Internal vs External Anal Sphincter</h3>
+<table>
+  <thead>
+    <tr>
+      <th>FEATURE</th>
+      <th class="structure">INTERNAL ANAL SPHINCTER</th>
+      <th class="structure">EXTERNAL ANAL SPHINCTER</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>MUSCLE TYPE</td>
+      <td>Smooth muscle (continuation of circular layer of rectum)</td>
+      <td>Striated muscle (3 parts: deep, superficial, subcutaneous)</td>
+    </tr>
+    <tr>
+      <td>COVERS</td>
+      <td>Upper 2/3 of anal canal (anorectal junction → white line)</td>
+      <td>Whole length of anal canal (outside internal)</td>
+    </tr>
+    <tr>
+      <td>CONTROL</td>
+      <td>INVOLUNTARY</td>
+      <td>VOLUNTARY</td>
+    </tr>
+    <tr>
+      <td>NERVE</td>
+      <td class="col-nerve"><span class="tag tag-para">Para</span> Pelvic n. (S2,3,4); <span class="tag tag-symp">Symp</span> Pelvic splanchnic nn.</td>
+      <td class="col-nerve">Perineal br. (S4) + Inf. rectal n. (from pudendal n.)</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">💡 ANORECTAL RING = fusion of: (1) Puborectalis (levator ani), (2) Deep ext. anal sphincter, (3) Longitudinal muscle layer, (4) Internal anal sphincter. Clinically important — division causes incontinence.</div>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="liver">10 — LIVER</h2>
+
+<h3>Blood Supply, Venous Drainage, Nerve, Lymph</h3>
+<table>
+  <thead>
+    <tr>
+      <th>MODALITY</th>
+      <th>DETAIL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ARTERIAL INPUT</td>
+      <td class="col-artery">Hepatic a. (oxygenated) — 20% of blood; Portal v. (nutrient-rich venous blood) — 80% of blood</td>
+    </tr>
+    <tr>
+      <td>VENOUS DRAINAGE</td>
+      <td class="col-vein">Three hepatic veins: (a) LT. hepatic v. (between medial + lateral segments LT. lobe); (b) Middle hepatic v. (between RT. + LT. true lobes); (c) RT. hepatic v. (between ant. + post. segments RT. lobe) → ALL open directly into IVC just below diaphragm central tendon</td>
+    </tr>
+    <tr>
+      <td>NERVE</td>
+      <td class="col-nerve">Hepatic plexus: <span class="tag tag-symp">Symp</span> from coeliac plexus; <span class="tag tag-para">Para</span> from ant. + post. vagal trunks. Plexus runs around hepatic a. + some fibers via peritoneal ligaments</td>
+    </tr>
+    <tr>
+      <td>LYMPH (superficial)</td>
+      <td class="col-lymph">Post. aspect → bare area → extraperitoneal → perforate diaphragm → posterior mediastinal L.Ns; Ant. aspect → hepatic nodes (porta hepatis) → along hepatic a. → coeliac nodes</td>
+    </tr>
+    <tr>
+      <td>LYMPH (deep)</td>
+      <td class="col-lymph">Two trunks: (1) Ascending trunk → thorax via vena caval opening → nodes around IVC; (2) Descending trunk → hepatic nodes at porta hepatis</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Anatomical Lobes vs Physiological (Functional) Lobes</h3>
+<table>
+  <thead>
+    <tr>
+      <th>FEATURE</th>
+      <th class="structure">ANATOMICAL LOBES</th>
+      <th class="structure">PHYSIOLOGICAL LOBES (Cantlie's plane)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>BASIS</td>
+      <td>Attachment of falciform lig. (diaphragmatic surface); fissures + fossae (visceral surface)</td>
+      <td>Intrahepatic distribution of bile ducts, hepatic a., portal v.</td>
+    </tr>
+    <tr>
+      <td>LOBES</td>
+      <td>4: RT. lobe (×6 larger), LT. lobe, Quadrate lobe, Caudate lobe</td>
+      <td>2 approximately EQUAL: RT. + LT. true lobes</td>
+    </tr>
+    <tr>
+      <td>QUADRATE LOBE = Segment</td>
+      <td>Between gallbladder fossa + fissure for lig. teres (BELOW porta hepatis)</td>
+      <td>Segment IV (belongs to LEFT physiological lobe)</td>
+    </tr>
+    <tr>
+      <td>CAUDATE LOBE = Segment</td>
+      <td>Between groove for IVC + fissure for lig. venosum (ABOVE porta hepatis)</td>
+      <td>Segment I</td>
+    </tr>
+    <tr>
+      <td>LT. SEGMENTS supply</td>
+      <td>—</td>
+      <td class="col-artery">LT. br. hepatic a. + LT. br. portal v. → drained by LT. hepatic duct (Segments I–IV)</td>
+    </tr>
+    <tr>
+      <td>RT. SEGMENTS supply</td>
+      <td>—</td>
+      <td class="col-artery">RT. hepatic a. + RT. br. portal v. → drained by RT. hepatic duct (Segments V–VIII)</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="biliary">11 — EXTRAHEPATIC BILIARY APPARATUS</h2>
+
+<h3>Gallbladder vs CBD — Blood Supply, Nerve</h3>
+<table>
+  <thead>
+    <tr>
+      <th>FEATURE</th>
+      <th class="structure">GALLBLADDER</th>
+      <th class="structure">COMMON BILE DUCT (CBD)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>FORMATION</td>
+      <td>Pear-shaped sac; 3 parts: fundus + body + neck; 30–50 ml capacity</td>
+      <td>Formed by union of cystic duct + common hepatic duct near porta hepatis; 7.5 cm (3 in) long; 6 mm diameter</td>
+    </tr>
+    <tr>
+      <td>CBD PARTS</td>
+      <td>—</td>
+      <td>4 parts: ① Supraduodenal; ② Retroduodenal; ③ Infraduodenal (pancreatic); ④ Intraduodenal → forms hepatopancreatic ampulla (Ampulla of Vater) → opens at major duodenal papilla on 2nd part duodenum (8–10 cm from pylorus)</td>
+    </tr>
+    <tr>
+      <td>ARTERY</td>
+      <td class="col-artery">Cystic a. (branch of RT. hepatic a.) — may arise from main hepatic trunk, LT. hepatic a., or gastroduodenal a.</td>
+      <td class="col-artery">Upper CBD → descending branch of cystic a.; Lower CBD → ascending branch of sup. pancreaticoduodenal a.</td>
+    </tr>
+    <tr>
+      <td>VEIN</td>
+      <td class="col-vein">Cystic v. → portal v.; Small vv. from sup. surface → liver → hepatic vv.</td>
+      <td class="col-vein">→ Portal v.</td>
+    </tr>
+    <tr>
+      <td>NERVE</td>
+      <td class="col-nerve">Cystic plexus: <span class="tag tag-symp">Symp</span> T7–T9; <span class="tag tag-para">Para</span> RT. + LT. vagus n. + RT. phrenic n. Pain referred: ① inf. angle RT. scapula (symp); ② tip RT. shoulder (RT. phrenic); ③ stomach (vagus)</td>
+      <td class="col-nerve">Same hepatic plexus</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">💡 In right free margin of lesser omentum (ant to epiploic foramen): Portal v. (post.) → Hepatic a. (ant. left) → CBD (ant. right)</div>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="arteries">12 — GUT ARTERIES: COELIAC vs SMA vs IMA</h2>
+
+<h3>Origin, Course, Territory — Master Comparison</h3>
+<table>
+  <thead>
+    <tr>
+      <th>FEATURE</th>
+      <th class="artery">COELIAC TRUNK</th>
+      <th class="artery">SUPERIOR MESENTERIC A. (SMA)</th>
+      <th class="artery">INFERIOR MESENTERIC A. (IMA)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>NAMED</td>
+      <td>Artery of <span class="tag tag-foregut">Foregut</span></td>
+      <td>Artery of <span class="tag tag-midgut">Midgut</span></td>
+      <td>Artery of <span class="tag tag-hindgut">Hindgut</span></td>
+    </tr>
+    <tr>
+      <td>ORIGIN from Aorta</td>
+      <td class="col-artery">Upper border of L1</td>
+      <td class="col-artery">Lower border of L1</td>
+      <td class="col-artery">L3</td>
+    </tr>
+    <tr>
+      <td>COURSE</td>
+      <td>Above pancreas → 3 branches</td>
+      <td>→ root of mesentery → downward + rightward → terminates in RT. iliac fossa (anastomoses with ileal br. of ileocolic a.)</td>
+      <td>→ continues as Superior rectal a.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Coeliac Trunk Branches — Comparison</h3>
+<table>
+  <thead>
+    <tr>
+      <th>BRANCH</th>
+      <th>SIZE NOTE</th>
+      <th>COURSE / SUPPLIES</th>
+      <th>KEY SUB-BRANCHES</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="col-artery">LT. gastric a.</td>
+      <td>Smallest of 3 coeliac branches</td>
+      <td>→ lower oesophagus → curves along lesser curvature → anastomoses with RT. gastric a.</td>
+      <td>Oesophageal branches; Gastric branches</td>
+    </tr>
+    <tr>
+      <td class="col-artery">Splenic a.</td>
+      <td>Largest of 3 coeliac branches</td>
+      <td>Tortuous → above upper border pancreas → lienorenal lig. → behind stomach → divides into 5–6 terminal branches</td>
+      <td>Pancreatic branches; Short gastric aa. (→ fundus); LT. gastro-epiploic a. (↔ RT. gastro-epiploic a.); 5–6 splenic terminal branches</td>
+    </tr>
+    <tr>
+      <td class="col-artery">Hepatic a.</td>
+      <td>—</td>
+      <td>→ upper border 1st part duodenum → ↑ in free margin lesser omentum → divides in porta hepatis into RT. + LT. hepatic branches</td>
+      <td>RT. gastric a. (→ lesser curvature ↔ LT. gastric a.); Gastroduodenal a. [→ RT. gastroepiploic a. + Sup. pancreaticoduodenal a.]; Supraduodenal a.; Cystic a.; RT. + LT. hepatic terminal branches</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>SMA Branches</h3>
+<table>
+  <thead>
+    <tr>
+      <th>BRANCH</th>
+      <th>SUPPLIES</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="col-artery">Inf. pancreaticoduodenal a.</td>
+      <td>Ascends between head pancreas + duodenum → supplies them (anastomoses with sup. pancreaticoduodenal a.)</td>
+    </tr>
+    <tr>
+      <td class="col-artery">Jejunal + Ileal branches (12–16)</td>
+      <td>Anastomose → arterial arcades → vasa recta → jejunum + ileum</td>
+    </tr>
+    <tr>
+      <td class="col-artery">Ileocolic a.</td>
+      <td>Ileal branches (anastomose with SMA termination); Caecal branches; Appendicular a.; Ascending a.</td>
+    </tr>
+    <tr>
+      <td class="col-artery">RT. colic a.</td>
+      <td>Upper 2/3 ascending colon + RT. colic flexure</td>
+    </tr>
+    <tr>
+      <td class="col-artery">Middle colic a.</td>
+      <td>RT. 2/3 of transverse colon</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>IMA Branches</h3>
+<table>
+  <thead>
+    <tr>
+      <th>BRANCH</th>
+      <th>SUB-BRANCHES</th>
+      <th>SUPPLIES</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="col-artery">Sup. LT. colic a.</td>
+      <td>Ascending br. (anastomoses with middle colic a. — critical watershed) + Descending br.</td>
+      <td>LT. 1/3 transverse colon + descending colon</td>
+    </tr>
+    <tr>
+      <td class="col-artery">Inf. LT. colic a. (sigmoid a.)</td>
+      <td>—</td>
+      <td>Sigmoid colon</td>
+    </tr>
+    <tr>
+      <td class="col-artery">Superior rectal a.</td>
+      <td>Continuation of IMA itself</td>
+      <td>Rectum + anal canal</td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="portal">13 — PORTAL VENOUS SYSTEM</h2>
+
+<h3>Portal Vein Formation + Tributaries</h3>
+<table>
+  <thead>
+    <tr>
+      <th>FEATURE</th>
+      <th>DETAIL</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>FORMATION</td>
+      <td class="col-vein">Behind neck of pancreas at L2: union of Splenic v. + SMV</td>
+    </tr>
+    <tr>
+      <td>LENGTH</td>
+      <td>2–3 inches</td>
+    </tr>
+    <tr>
+      <td>COURSE</td>
+      <td>Retroduodenal → Supraduodenal (in free margin of lesser omentum, behind hepatic a. + CBD)</td>
+    </tr>
+    <tr>
+      <td>TERMINATION</td>
+      <td class="col-vein">Porta hepatis → RT. terminal br. (shorter + wider) + LT. terminal br. (longer + narrower)</td>
+    </tr>
+    <tr>
+      <td>TRIBUTARIES</td>
+      <td class="col-vein">Splenic v. + SMV (formation); RT. + LT. gastric vv.; Cystic v.; Paraumbilical vv.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Splenic Vein vs SMV vs IMV</h3>
+<table>
+  <thead>
+    <tr>
+      <th>FEATURE</th>
+      <th class="vein">SPLENIC VEIN</th>
+      <th class="vein">SUPERIOR MESENTERIC VEIN</th>
+      <th class="vein">INFERIOR MESENTERIC VEIN</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>BEGINS</td>
+      <td>Union of 5–6 splenic veins at hilum of spleen</td>
+      <td>Lower end of root of mesentery</td>
+      <td>Infront of LT. common iliac a. as continuation of sup. rectal v.</td>
+    </tr>
+    <tr>
+      <td>ENDS</td>
+      <td>Behind neck of pancreas → joins SMV → forms portal v.</td>
+      <td>Behind neck of pancreas → joins splenic v. → portal v.</td>
+      <td>Behind body of pancreas → joins splenic v.</td>
+    </tr>
+    <tr>
+      <td>COURSE</td>
+      <td>RT. through lienorenal lig. → crosses post. abd. wall; BEHIND body of pancreas; BELOW splenic a. (straight, unlike tortuous splenic a.)</td>
+      <td>Ascends on RT. side of SMA; crosses: RT. psoas, RT. ureter, IVC, aorta, 3rd part duodenum, uncinate process of pancreas</td>
+      <td>Ascends retroperitoneally in front of LT. psoas major</td>
+    </tr>
+    <tr>
+      <td>TRIBUTARIES</td>
+      <td>5–6 splenic terminal vv.; Pancreatic vv.; Short gastric vv. (from fundus); LT. gastro-epiploic v.; IMV</td>
+      <td>RT. gastroepiploic v.; Inf. pancreaticoduodenal vv.; Jejunal + ileal vv.; Ileocolic v.; RT. colic v.; Middle colic v.</td>
+      <td>Sigmoid vv.; LT. colic v.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3>Porto-systemic Anastomosis — All 6 Sites</h3>
+<table>
+  <thead>
+    <tr>
+      <th>SITE</th>
+      <th class="vein">PORTAL TRIBUTARY</th>
+      <th class="vein">SYSTEMIC TRIBUTARY</th>
+      <th>CLINICAL CONDITION</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Lower oesophagus</td>
+      <td class="col-vein">Oesophageal tributaries of LT. gastric v.</td>
+      <td class="col-vein">Oesophageal tributaries of azygos v. (SVC)</td>
+      <td>OESOPHAGEAL VARICES</td>
+    </tr>
+    <tr>
+      <td>Anal canal</td>
+      <td class="col-vein">Superior rectal v.</td>
+      <td class="col-vein">Middle + inf. rectal vv. (IVC)</td>
+      <td>HAEMORRHOIDS (internal piles)</td>
+    </tr>
+    <tr>
+      <td>Umbilicus</td>
+      <td class="col-vein">Paraumbilical vv. (in falciform lig.)</td>
+      <td class="col-vein">Superficial epigastric vv. of ant. abd. wall</td>
+      <td>CAPUT MEDUSAE</td>
+    </tr>
+    <tr>
+      <td>Bare area of liver</td>
+      <td class="col-vein">Veins of liver (portal)</td>
+      <td class="col-vein">Phrenic vv. of diaphragm</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Around kidneys (post. abd. wall)</td>
+      <td class="col-vein">Colic vv.</td>
+      <td class="col-vein">Renal + lumbar vv. (IVC)</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Vein of Ritzius</td>
+      <td class="col-vein">SMV</td>
+      <td class="col-vein">IVC directly</td>
+      <td>—</td>
+    </tr>
+  </tbody>
+</table>
+<div class="alert">⚠️ Normal portal pressure: 5–15 mmHg. Portal HTN (>40 mmHg) → mainly liver cirrhosis → opens all portosystemic anastomoses.</div>
+
+<!-- ══════════════════════════════════════════ -->
+<h2 id="autonervous">14 — AUTONOMIC NERVE MASTER TABLE (GIT OVERVIEW)</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>REGION</th>
+      <th class="nerve">SYMPATHETIC (spinal origin)</th>
+      <th class="nerve">PARASYMPATHETIC (origin)</th>
+      <th>SYMPATHETIC GANGLION / PLEXUS</th>
+      <th>PARA GANGLION / PATH</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PALATE</td>
+      <td class="col-nerve">—</td>
+      <td class="col-nerve">Sup. salivatory nucleus (CN VII)</td>
+      <td>—</td>
+      <td>→ Greater superf. petrosal n. → pterygopalatine ganglion → lesser palatine n. → palatine glands</td>
+    </tr>
+    <tr>
+      <td>PAROTID</td>
+      <td class="col-nerve">Plexus around ECA</td>
+      <td class="col-nerve">Inf. salivatory nucleus (CN IX)</td>
+      <td>Around ECA</td>
+      <td>CN IX → tympanic n. → tympanic plexus → lesser petrosal n. → otic ganglion → auriculotemporal n.</td>
+    </tr>
+    <tr>
+      <td>SUBMANDIBULAR + SUBLINGUAL</td>
+      <td class="col-nerve">Sup. cervical ganglion around facial a.</td>
+      <td class="col-nerve">Sup. salivatory nucleus (CN VII)</td>
+      <td>Around facial a.</td>
+      <td>CN VII → chorda tympani → lingual n. → submandibular ganglion → directly to gland</td>
+    </tr>
+    <tr>
+      <td>OESOPHAGUS</td>
+      <td class="col-nerve">T5–T6 (greater splanchnic n.)</td>
+      <td class="col-nerve">Both vagi (vagal trunks)</td>
+      <td>Coeliac plexus</td>
+      <td>Direct vagal branches along oesophagus</td>
+    </tr>
+    <tr>
+      <td>STOMACH</td>
+      <td class="col-nerve">T6–T10 → greater splanchnic n.</td>
+      <td class="col-nerve">Both vagi (ant. + post. vagal trunks)</td>
+      <td>Coeliac + hepatic plexuses → along arteries</td>
+      <td>Ant. vagal trunk (mainly LT vagus); Post. vagal trunk (mainly RT vagus)</td>
+    </tr>
+    <tr>
+      <td>DUODENUM</td>
+      <td class="col-nerve">T6–T9</td>
+      <td class="col-nerve">Both vagi</td>
+      <td>Coeliac + SMA plexuses → along duodenal aa.</td>
+      <td>Same via coeliac + SMA plexuses</td>
+    </tr>
+    <tr>
+      <td>JEJUNUM + ILEUM</td>
+      <td class="col-nerve">T6–T9</td>
+      <td class="col-nerve">Both vagi (via SMA plexus)</td>
+      <td>SMA plexus</td>
+      <td>Via SMA plexus → along jejunal/ileal arteries</td>
+    </tr>
+    <tr>
+      <td>CAECUM → RT. 2/3 transverse (MIDGUT)</td>
+      <td class="col-nerve">T6–T9</td>
+      <td class="col-nerve">VAGUS</td>
+      <td>SMA plexus</td>
+      <td>Via SMA plexus</td>
+    </tr>
+    <tr>
+      <td>LT. 1/3 transverse → sigmoid (HINDGUT)</td>
+      <td class="col-nerve">L1–L2 → IMA plexus</td>
+      <td class="col-nerve">PELVIC SPLANCHNIC nn. (S2,3,4)</td>
+      <td>IMA plexus</td>
+      <td>Pelvic splanchnic nn. (PREGANGLIONIC) → ganglia in gut wall</td>
+    </tr>
+    <tr>
+      <td>RECTUM</td>
+      <td class="col-nerve">L1–L2 → IMA plexus</td>
+      <td class="col-nerve">Pelvic splanchnic nn. (S2,3,4)</td>
+      <td>IMA + hypogastric plexuses</td>
+      <td>S2,3,4 → pelvic splanchnic n. → pelvic plexus</td>
+    </tr>
+    <tr>
+      <td>UPPER ANAL CANAL</td>
+      <td class="col-nerve">L1–L2</td>
+      <td class="col-nerve">S2,3,4 (pelvic splanchnic)</td>
+      <td>Inf. hypogastric plexus</td>
+      <td>Painless (autonomic)</td>
+    </tr>
+    <tr>
+      <td>LOWER ANAL CANAL</td>
+      <td class="col-nerve">—</td>
+      <td class="col-nerve">—</td>
+      <td>SOMATIC: Inf. rectal n. (pudendal n.) + S4</td>
+      <td>PAINFUL (somatic)</td>
+    </tr>
+    <tr>
+      <td>LIVER + GB</td>
+      <td class="col-nerve">Coeliac plexus (T7–T9 for GB)</td>
+      <td class="col-nerve">Ant. + post. vagal trunks (RT. + LT. phrenic n. for GB)</td>
+      <td>Hepatic plexus around hepatic a.</td>
+      <td>Via cystic plexus (GB)</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note" style="margin-top:16px;">
+  <strong>🔑 KEY EXCEPTIONS TO MEMORIZE:</strong><br>
+  • Tensor palati → mandibular n. (NOT pharyngeal plexus like other soft palate muscles)<br>
+  • Palatoglossus → pharyngeal plexus (NOT hypoglossal like other tongue muscles)<br>
+  • LT. 1/3 transverse colon → IMA + pelvic splanchnic n. (NOT vagus like rest of transverse colon)<br>
+  • Parotid → CN IX via otic ganglion (NOT CN VII like submandibular/sublingual glands)<br>
+  • Upper 2/3 duodenum → coeliac trunk (foregut); Lower 2/3 → SMA (midgut)
+</div>
+
+<hr class="divider">
+<p style="text-align:center; color:var(--text-muted); font-size:10px; padding:8px 0;">GIT Anatomy Master Reference — Al-Azhar Faculty of Medicine | Year 2, Sem 4 (2025/2026) | IMP 07-20426</p>
+
+</body>
+</html>
